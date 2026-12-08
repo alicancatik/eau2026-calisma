@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EAU 2026 · 1000 Soru</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="EAU 1000 Soru">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --bg:#f5f6f8;--card:#fff;--ink:#15181d;--ink2:#5b6370;--ink3:#9aa1ab;--line:#e7e9ed;
+  --acc:#11998e;--acc-soft:#e2f5f2;--ok:#1a9b5a;--ok-soft:#e3f6ec;--bad:#d64545;--bad-soft:#fdeaea;
+  --r:16px;--shadow:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.05);
+  --fs:17px;--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1115;--card:#181b21;--ink:#eceef2;--ink2:#a6adb8;--ink3:#6b7380;--line:#262a32;
+  --acc:#3cc7b8;--acc-soft:#143330;--ok:#3ccf7f;--ok-soft:#15301f;--bad:#ff6b6b;--bad-soft:#3a1d1d;
+  --shadow:none}}
+@media (min-width:700px){:root{--fs:19px}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:780px;margin:0 auto;padding:calc(var(--st) + 14px) 16px calc(var(--sb) + 110px)}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header.top h1{font-size:1.35em;margin:0;flex:1;letter-spacing:-.01em}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-size:1.1em;border:1px solid var(--line)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{padding:12px;text-align:center}.stat b{display:block;font-size:1.4em}.stat span{font-size:.75em;color:var(--ink2)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.qb{padding:14px;text-align:left;font-weight:600}.qb small{display:block;font-weight:400;color:var(--ink2);font-size:.75em;margin-top:2px}
+.qb.main{background:var(--acc);color:#fff;border-color:transparent}.qb.main small{color:#e6fffb}
+h2{font-size:.8em;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin:20px 4px 8px}
+.sec{display:flex;align-items:center;gap:12px;padding:13px 14px;width:100%;text-align:left;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec .t{flex:1;min-width:0}.sec .t b{font-weight:600;display:block}.sec .t small{color:var(--ink2);font-size:.78em}
+.bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.pct{font-size:.8em;color:var(--ink2);min-width:44px;text-align:right}
+.chev{color:var(--ink3)}
+/* quiz */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qhead .meta{flex:1;min-width:0}.qhead .meta b{display:block;font-size:.95em}
+.qhead .meta small{color:var(--ink2);font-size:.78em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-bottom:14px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.qtext{padding:18px;font-size:1.02em;line-height:1.55;margin-bottom:12px}
+.qnum{display:inline-block;font-size:.72em;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:2px 8px;border-radius:999px;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;text-align:left;width:100%;transition:background .15s,border-color .15s}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85em;background:var(--bg);border:1px solid var(--line)}
+.opt .x{flex:1;padding-top:2px}
+.opt:not([disabled]):active{transform:scale(.99)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)}.opt.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}.opt.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.exp{margin-top:12px;padding:16px;border-left:4px solid var(--ok)}
+.exp.wrong{border-left-color:var(--bad)}
+.exp .v{font-weight:700;margin-bottom:6px}.exp.wrong .v{color:var(--bad)}.exp .v{color:var(--ok)}
+.exp p{margin:0;color:var(--ink);line-height:1.55}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(var(--sb) + 10px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nav .in{max-width:780px;margin:0 auto;display:flex;gap:10px}
+.nb{flex:1;padding:13px;border-radius:14px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.nb.pri{background:var(--acc);color:#fff;border-color:transparent;flex:2}
+.nb[disabled]{opacity:.4}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.sheet .pn{background:var(--card);width:100%;max-width:780px;max-height:80vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(var(--sb) + 16px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:10px}
+.grid button{padding:8px 0;border-radius:9px;font-size:.8em;background:var(--bg);border:1px solid var(--line)}
+.grid button.c{background:var(--ok-soft);border-color:var(--ok)}.grid button.w{background:var(--bad-soft);border-color:var(--bad)}
+.grid button.cur{outline:2px solid var(--acc)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.small{font-size:.8em;color:var(--ink2)}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line)}
+.lnk{color:var(--acc);font-weight:600;padding:8px 0}
+.empty{padding:30px 18px;text-align:center;color:var(--ink2)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="nav" id="nav" hidden><div class="in">
+  <button class="nb" id="prev">‹ Önceki</button>
+  <button class="nb pri" id="next">Sonraki ›</button>
+</div></div>
+<div class="sheet" id="sheet"><div class="pn" id="pn"></div></div>
+<script src="data.js"></script>
+<script>
+const D=window.QB, Q=D.questions, S=D.sections, L='ABCDE';
+const KEY='eau1000-v1';
+let st=load();
+function load(){try{return Object.assign({ans:{},last:null,shuffle:false,hide:false},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {ans:{},last:null,shuffle:false,hide:false}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const $=s=>document.querySelector(s), app=$('#app'), nav=$('#nav');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let list=[], pos=0, title='';
+
+function secStats(idx){const qs=idx==null?Q:Q.filter(q=>q.s===idx);let a=0,c=0;qs.forEach(q=>{const v=st.ans[q.n];if(v!=null){a++;if(v===q.a)c++}});return{t:qs.length,a,c}}
+function wrongs(){return Q.filter(q=>st.ans[q.n]!=null&&st.ans[q.n]!==q.a)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function home(){
+  nav.hidden=true;location.hash='';
+  const g=secStats(null), w=wrongs().length;
+  const acc=g.a?Math.round(100*g.c/g.a):0;
+  let h=`<header class="top"><h1>EAU 2026 · 1000 Soru</h1><button class="iconbtn" onclick="settings()" aria-label="Ayarlar">⚙︎</button></header>
+  <div class="stats"><div class="card stat"><b>${g.a}</b><span>çözülen / 1000</span></div><div class="card stat"><b>${acc}%</b><span>doğru oranı</span></div><div class="card stat"><b>${w}</b><span>yanlış</span></div></div>
+  <div class="quick">`;
+  if(st.last){const q=Q[st.last.n-1];h+=`<button class="card qb main" onclick="resume()">Devam et<small>Soru ${q.n} · ${esc(S[q.s])}</small></button>`}
+  else h+=`<button class="card qb main" onclick="start(null)">Baştan başla<small>Soru 1'den itibaren</small></button>`;
+  h+=`<button class="card qb" onclick="startRandom()">Karışık 20 soru<small>Çözülmemişlerden rastgele</small></button>
+  <button class="card qb" onclick="startWrong()" ${w?'':'disabled style="opacity:.5"'}>Yanlışlarım<small>${w} soru tekrar</small></button>
+  <button class="card qb" onclick="jump()">Numaraya git<small>1–1000</small></button></div>
+  <h2>Bölümler</h2><div class="card">`;
+  S.forEach((s,i)=>{const x=secStats(i);const p=Math.round(100*x.a/x.t);const ca=x.a?Math.round(100*x.c/x.a)+'% doğru':'';
+    h+=`<button class="sec" onclick="start(${i})"><div class="t"><b>${i+1}. ${esc(s)}</b><small>${x.a}/${x.t} çözüldü${ca?' · '+ca:''}</small><div class="bar"><i style="width:${p}%"></i></div></div><span class="pct">${p}%</span><span class="chev">›</span></button>`});
+  h+=`</div><p class="small" style="margin:18px 4px">Kaynak: EAU Guidelines 2026 temelli soru bankası (1000 soru, 17 bölüm). Çalışma aracıdır; klinik kararlarda asıl kılavuz metnine bakınız.</p>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function start(sec,opts={}){
+  let qs=sec==null?Q:Q.filter(q=>q.s===sec);
+  if(st.hide&&!opts.all){const u=qs.filter(q=>st.ans[q.n]==null);if(u.length)qs=u}
+  list=st.shuffle?shuffle(qs):qs; title=sec==null?'Tüm sorular':S[sec];
+  pos=0; if(!st.shuffle&&!st.hide){const k=list.findIndex(q=>st.ans[q.n]==null);if(k>0)pos=k}
+  show();
+}
+function startRandom(){const u=Q.filter(q=>st.ans[q.n]==null);list=shuffle(u.length?u:Q).slice(0,20);title='Karışık 20';pos=0;show()}
+function startWrong(){const w=wrongs();if(!w.length)return;w.forEach(q=>delete st.ans[q.n]);save();list=st.shuffle?shuffle(w):w;title='Yanlışlarım';pos=0;show()}
+function resume(){const n=st.last.n;const L2=st.last.list;list=(L2&&L2.length?L2:Q.map(q=>q.n)).map(k=>Q[k-1]);title=st.last.title||'Tüm sorular';pos=Math.max(0,list.findIndex(q=>q.n===n));show()}
+
+function show(){
+  nav.hidden=false;const q=list[pos];
+  st.last={n:q.n,title,list:list.length<1000||st.shuffle?list.map(x=>x.n):null};save();
+  const v=st.ans[q.n], done=v!=null;
+  let h=`<div class="qhead"><button class="iconbtn" onclick="home()" aria-label="Ana sayfa">⌂</button><div class="meta"><b>${pos+1} / ${list.length}</b><small>${title===S[q.s]?esc(title):esc(title)+' · '+esc(S[q.s])}</small></div><button class="iconbtn" onclick="map()" aria-label="Soru haritası">▦</button></div>
+  <div class="prog"><i style="width:${100*(pos+1)/list.length}%"></i></div>
+  <div class="card qtext"><span class="qnum">Soru ${q.n}</span><div>${esc(q.q)}</div></div><div class="opts">`;
+  q.o.forEach((o,i)=>{let c='';if(done){if(i===q.a)c='ok';else if(i===v)c='bad';else c='dim'}
+    h+=`<button class="card opt ${c}" ${done?'disabled':''} onclick="pick(${i})"><span class="l">${L[i]}</span><span class="x">${esc(o)}</span></button>`});
+  h+='</div>';
+  if(done){const ok=v===q.a;h+=`<div class="card exp ${ok?'':'wrong'}"><div class="v">${ok?'Doğru':'Yanlış'} · Doğru cevap ${L[q.a]}</div><p>${esc(q.e)}</p></div>
+  <div class="row" style="margin-top:6px"><span></span><button class="lnk" onclick="retry()">Bu soruyu sıfırla</button></div>`}
+  app.innerHTML=h;
+  $('#prev').disabled=pos===0;
+  $('#next').textContent=pos===list.length-1?'Bitir ✓':'Sonraki ›';
+  window.scrollTo(0,0);
+}
+function pick(i){const q=list[pos];if(st.ans[q.n]!=null)return;st.ans[q.n]=i;save();
+  if(navigator.vibrate)navigator.vibrate(i===q.a?15:[30,40,30]);
+  show();const e=document.querySelector('.exp');if(e)setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'nearest'}),30)}
+function retry(){delete st.ans[list[pos].n];save();show()}
+$('#prev').onclick=()=>{if(pos>0){pos--;show()}};
+$('#next').onclick=()=>{if(pos<list.length-1){pos++;show()}else finish()};
+function finish(){nav.hidden=true;let a=0,c=0;list.forEach(q=>{const v=st.ans[q.n];if(v!=null){a++;if(v===q.a)c++}});
+  app.innerHTML=`<header class="top"><h1>${esc(title)}</h1></header><div class="card empty"><div style="font-size:2.4em;font-weight:700;color:var(--ink)">${c} / ${a}</div><p>doğru (${list.length} sorudan ${a} tanesi çözüldü)</p>
+  <p><button class="nb pri" style="width:100%" onclick="home()">Ana sayfa</button></p>${a-c?'<p><button class="nb" style="width:100%" onclick="startWrong()">Yanlışları tekrar çöz</button></p>':''}</div>`;window.scrollTo(0,0)}
+
+function map(){const pn=$('#pn');let h=`<div class="row"><b>${esc(title)}</b><button class="lnk" onclick="closeSheet()">Kapat</button></div><div class="small">Yeşil doğru, kırmızı yanlış</div><div class="grid">`;
+  list.forEach((q,i)=>{const v=st.ans[q.n];const c=v==null?'':(v===q.a?'c':'w');h+=`<button class="${c} ${i===pos?'cur':''}" onclick="go(${i})">${q.n}</button>`});
+  pn.innerHTML=h+'</div>';$('#sheet').classList.add('on')}
+function go(i){pos=i;closeSheet();show()}
+function closeSheet(){$('#sheet').classList.remove('on')}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+function jump(){const n=parseInt(prompt('Soru numarası (1–1000):'),10);if(!(n>=1&&n<=1000))return;list=Q;title='Tüm sorular';pos=n-1;show()}
+function settings(){const pn=$('#pn');pn.innerHTML=`<div class="row"><b>Ayarlar</b><button class="lnk" onclick="closeSheet()">Kapat</button></div>
+  <label class="tog"><span>Soruları karıştır</span><input type="checkbox" ${st.shuffle?'checked':''} onchange="st.shuffle=this.checked;save()"></label>
+  <label class="tog"><span>Bölümde yalnızca çözülmemişleri getir</span><input type="checkbox" ${st.hide?'checked':''} onchange="st.hide=this.checked;save()"></label>
+  <div class="tog"><span>Tüm ilerlemeyi sıfırla</span><button class="lnk" style="color:var(--bad)" onclick="if(confirm('Tüm cevaplar silinsin mi?')){st.ans={};st.last=null;save();closeSheet();home()}">Sıfırla</button></div>
+  <p class="small">İlerleme bu cihazın tarayıcısında saklanır; telefon ve tablet arasında senkronize olmaz.</p>`;$('#sheet').classList.add('on')}
+document.addEventListener('keydown',e=>{if(nav.hidden)return;const k=e.key.toUpperCase();
+  if('ABCDE'.includes(k)&&k.length===1)pick('ABCDE'.indexOf(k));else if(e.key==='ArrowRight')$('#next').click();else if(e.key==='ArrowLeft')$('#prev').click()});
+let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(tx==null||nav.hidden||$('#sheet').classList.contains('on'))return;const dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>80){if(dx<0&&pos<list.length-1){pos++;show()}else if(dx>0&&pos>0){pos--;show()}}},{passive:true});
+home();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
